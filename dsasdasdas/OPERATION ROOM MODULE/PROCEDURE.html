@@ -1,0 +1,492 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SURGICAL PROCEDURE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(145deg, #0a0f2c, #1a2a6c, #3c3a91);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: white;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .medical-container {
+            width: min(90vw, 600px);
+            max-height: 90vh;
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Subtle animated background pattern */
+        .medical-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 255, 106, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(125, 77, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            border-radius: 24px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar-container {
+            position: relative;
+        }
+
+        .header .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 3px solid rgba(0, 255, 106, 0.3);
+            object-fit: cover;
+            background: linear-gradient(135deg, #00ff6a, #00cc55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 255, 106, 0.3);
+            animation: gentle-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gentle-pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 20px rgba(0, 255, 106, 0.3);
+            }
+            50% { 
+                transform: scale(1.02); 
+                box-shadow: 0 0 25px rgba(0, 255, 106, 0.5);
+            }
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 18px;
+            height: 18px;
+            background: #00ff6a;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .status-text {
+            line-height: 1.6;
+            text-align: left;
+            flex: 1;
+        }
+
+        .status-text .system-name {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #00ff6a;
+            text-shadow: 0 0 8px #00ff6a, 0 0 15px #00ff6a;
+            animation: pulse-glow 2s infinite;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 8px #00ff6a, 0 0 15px #00ff6a; }
+            50% { text-shadow: 0 0 12px #00ff6a, 0 0 20px #00ff6a, 0 0 25px #00ff6a; }
+        }
+
+        .vital-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .vital-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vital-icon {
+            font-size: 0.8rem;
+            color: #00ff6a;
+        }
+
+        /* Enhanced instructions container */
+        .instructions-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px 24px;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.6;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .instructions-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #00ff6a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions-container p {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instruction-icon {
+            font-size: 1.2rem;
+            min-width: 20px;
+        }
+
+        /* Enhanced tools grid */
+        .tools-section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tools-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 16px;
+        }
+
+        .btn-tool {
+            width: 100%;
+            height: 70px;
+            border-radius: 16px;
+            border: none;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-tool::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-tool:hover::before {
+            left: 100%;
+        }
+
+        .tool-icon {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-tool:hover .tool-icon {
+            transform: scale(1.1);
+        }
+
+        /* Enhanced color scheme for tools */
+        .btn-tool:nth-child(1) { 
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52); 
+        }
+        .btn-tool:nth-child(2) { 
+            background: linear-gradient(135deg, #ffa726, #ff9800); 
+        }
+        .btn-tool:nth-child(3) { 
+            background: linear-gradient(135deg, #42a5f5, #2196f3); 
+        }
+        .btn-tool:nth-child(4) { 
+            background: linear-gradient(135deg, #ab47bc, #9c27b0); 
+        }
+        .btn-tool:nth-child(5) { 
+            background: linear-gradient(135deg, #66bb6a, #4caf50); 
+        }
+        .btn-tool:nth-child(6) { 
+            background: linear-gradient(135deg, #ffca28, #ffc107); 
+        }
+        .btn-tool:nth-child(7) { 
+            background: linear-gradient(135deg, #ec407a, #e91e63); 
+        }
+        .btn-tool:nth-child(8) { 
+            background: linear-gradient(135deg, #26c6da, #00bcd4); 
+        }
+
+        .btn-tool:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-tool:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Quick actions bar */
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quick-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-btn:hover {
+            background: rgba(0, 255, 106, 0.2);
+            border-color: rgba(0, 255, 106, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .medical-container {
+                padding: 24px;
+                border-radius: 20px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .btn-tool {
+                height: 65px;
+                font-size: 0.8rem;
+            }
+            
+            .header .avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 1.6rem;
+            }
+            
+            .status-text .system-name {
+                font-size: 1.4rem;
+            }
+            
+            .quick-actions {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+
+        /* Custom scrollbar */
+        .medical-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .medical-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .medical-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 106, 0.3);
+            border-radius: 4px;
+        }
+
+        .medical-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 106, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="medical-container">
+        <div class="header">
+            <div class="avatar-container">
+                <div class="avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="status-indicator"></div>
+            </div>
+            <div class="status-text">
+                <div class="system-name">
+                    DIAGNOSIS : MAY PUTOK
+                    <i class="fas fa-shield-alt" style="font-size: 0.8em; opacity: 0.8;"></i>
+                </div>
+                <div class="vital-stats">
+                    <div class="vital-item">
+                        <i class="fas fa-heartbeat vital-icon"></i>
+                        <span>Pulse : Normal</span>
+                    </div>
+                    <div class="vital-item">
+                        <i class="fas fa-thermometer-half vital-icon"></i>
+                        <span>Temperature : 98.6°F</span>
+                    </div>
+                    <div class="vital-item">
+                        <i class="fas fa-eye vital-icon"></i>
+                        <span>status  : awake</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions-container">
+            <div class="instructions-title">
+                <i class="fas fa-clipboard-list"></i>
+                Surgical Protocol
+            </div>
+            <p>
+                <span class="instruction-icon">💊</span>
+                Use antibiotic to addres the Temperature
+            </p>
+            <p>
+                <span class="instruction-icon">💉</span>
+                Use anesthethic
+            </p>
+            <p>
+                <span class="instruction-icon">🩸</span>
+                Use Transfusiom to address pulse
+            </p>
+          
+        </div>
+
+        <div class="tools-section">
+            <div class="tools-title">
+                <i class="fas fa-toolbox"></i>
+                Surgical Tools
+            </div>
+            
+            <div class="tools-grid">
+                <button class="btn-tool">
+                    <i class="fas fa-cut tool-icon"></i>
+                    <span>scalpel</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-hand-paper tool-icon"></i>
+                    <span>Antibiotic</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                <button class="btn-tool">
+                    <i class="fas fa-expand-arrows-alt tool-icon"></i>
+                    <span>Transfusion</span>
+                </button>
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

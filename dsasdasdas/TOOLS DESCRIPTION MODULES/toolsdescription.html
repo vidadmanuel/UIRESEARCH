@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOOLS DESCRIPTION</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(145deg, #0a0f2c, #1a2a6c, #3c3a91);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+
+        .medical-container {
+            width: min(95vw, 1200px);
+            max-height: 95vh;
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .medical-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 255, 106, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(125, 77, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            border-radius: 24px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar-container {
+            position: relative;
+        }
+
+        .header .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 3px solid rgba(0, 255, 106, 0.3);
+            background: linear-gradient(135deg, #00ff6a, #00cc55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 255, 106, 0.3);
+            animation: gentle-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gentle-pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 20px rgba(0, 255, 106, 0.3);
+            }
+            50% { 
+                transform: scale(1.02); 
+                box-shadow: 0 0 25px rgba(0, 255, 106, 0.5);
+            }
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 18px;
+            height: 18px;
+            background: #00ff6a;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .status-text {
+            flex: 1;
+        }
+
+        .system-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00ff6a;
+            text-shadow: 0 0 8px #00ff6a, 0 0 15px #00ff6a;
+            animation: pulse-glow 2s infinite;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 8px #00ff6a, 0 0 15px #00ff6a; }
+            50% { text-shadow: 0 0 12px #00ff6a, 0 0 20px #00ff6a, 0 0 25px #00ff6a; }
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.85;
+            color: #ffffff;
+        }
+
+        .tools-section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tools-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .tool-icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon-circle {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tool-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            flex: 1;
+        }
+
+        .tool-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        .tool-number {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Color schemes for each tool */
+        .tool-card:nth-child(1) .tool-icon-circle { background: linear-gradient(135deg, #ff6b6b, #ee5a52); }
+        .tool-card:nth-child(2) .tool-icon-circle { background: linear-gradient(135deg, #ab47bc, #9c27b0); }
+        .tool-card:nth-child(3) .tool-icon-circle { background: linear-gradient(135deg, #42a5f5, #2196f3); }
+        .tool-card:nth-child(4) .tool-icon-circle { background: linear-gradient(135deg, #ffa726, #ff9800); }
+        .tool-card:nth-child(5) .tool-icon-circle { background: linear-gradient(135deg, #66bb6a, #4caf50); }
+        .tool-card:nth-child(6) .tool-icon-circle { background: linear-gradient(135deg, #ec407a, #e91e63); }
+        .tool-card:nth-child(7) .tool-icon-circle { background: linear-gradient(135deg, #ffca28, #ffc107); }
+        .tool-card:nth-child(8) .tool-icon-circle { background: linear-gradient(135deg, #ff5252, #f44336); }
+        .tool-card:nth-child(9) .tool-icon-circle { background: linear-gradient(135deg, #26c6da, #00bcd4); }
+        .tool-card:nth-child(10) .tool-icon-circle { background: linear-gradient(135deg, #7e57c2, #673ab7); }
+        .tool-card:nth-child(11) .tool-icon-circle { background: linear-gradient(135deg, #78909c, #607d8b); }
+        .tool-card:nth-child(12) .tool-icon-circle { background: linear-gradient(135deg, #ef5350, #e53935); }
+
+        /* Custom scrollbar */
+        .medical-container::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .medical-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        .medical-container::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 106, 0.3);
+            border-radius: 5px;
+        }
+
+        .medical-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 106, 0.5);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .medical-container {
+                padding: 20px;
+            }
+            
+            .system-name {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="medical-container">
+        <div class="header">
+            <div class="avatar-container">
+                <div class="avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="status-indicator"></div>
+            </div>
+            <div class="status-text">
+                <div class="system-name" >
+                    TOOLS DESCRIPTION
+                    <i class="fas fa-shield-alt" style="font-size: 0.8em; opacity: 0.8;"></i>
+                </div>
+                <div class="subtitle">
+                    <i class="fas fa-info-circle"></i> Complete medical instrument reference guide
+                </div>
+            </div>
+        </div>
+
+        <div class="tools-section">
+            <div class="tools-title">
+                <i class="fas fa-toolbox"></i>
+                Medical Instruments & Equipment
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-number">01</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-spray-can"></i>
+                        </div>
+                        <div class="tool-name">Surgical Antiseptic</div>
+                    </div>
+                    <div class="tool-description">
+                        Used to clean and sterilize the surgical area, eliminating harmful bacteria and preventing infection before any procedure begins.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">02</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-syringe"></i>
+                        </div>
+                        <div class="tool-name">Surgical Anesthetic</div>
+                    </div>
+                    <div class="tool-description">
+                        Administered to put the patient to sleep or numb specific areas, ensuring they remain unconscious and pain-free during surgery.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">03</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="tool-name">Surgical Scalpel</div>
+                    </div>
+                    <div class="tool-description">
+                        Precision cutting instrument used to make clean, accurate incisions through skin and tissue to access the surgical site.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">04</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-hand-paper"></i>
+                        </div>
+                        <div class="tool-name">Surgical Sponge</div>
+                    </div>
+                    <div class="tool-description">
+                        Used to absorb blood and fluids from the surgical field, maintaining clear visibility so surgeons can work with precision.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">05</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                        <div class="tool-name">Surgical Splint</div>
+                    </div>
+                    <div class="tool-description">
+                        Applied to immobilize and support broken bones, holding them in proper alignment during the healing process.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">06</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="tool-name">Surgical Stitches</div>
+                    </div>
+                    <div class="tool-description">
+                        Medical sutures used to close wounds and incisions, bringing tissue edges together to promote proper healing and minimize scarring.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">07</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="tool-name">Surgical Antibiotics</div>
+                    </div>
+                    <div class="tool-description">
+                        Medications administered to combat bacterial infections and reduce elevated body temperature or fever in surgical patients.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">08</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="tool-name">Surgical Defibrillator</div>
+                    </div>
+                    <div class="tool-description">
+                        Emergency device that delivers controlled electric shocks to restore normal heart rhythm when cardiac arrest occurs.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">09</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="tool-name">Surgical Transfusion</div>
+                    </div>
+                    <div class="tool-description">
+                        Blood or fluid replacement therapy used to address weak pulse, restore blood volume, and stabilize the patient's vital signs.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">10</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-grip-lines"></i>
+                        </div>
+                        <div class="tool-name">Surgical Clamp</div>
+                    </div>
+                    <div class="tool-description">
+                        Instrument usedss to compress blood vessels and control bleeding during surgical procedures, preventing excessive blood loss.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">11</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-thumbtack"></i>
+                        </div>
+                        <div class="tool-name">Surgical Pins</div>
+                    </div>
+                    <div class="tool-description">
+                        Metal fixation devices used to remove bone debris and secure fractured bone fragments in proper position during healing.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-number">12</div>
+                    <div class="tool-header">
+                        <div class="tool-icon-circle">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <div class="tool-name">Surgical Lab Kit</div>
+                    </div>
+                    <div class="tool-description">
+                        Diagnostic equipment containing testing materials to identify bacterial infections and determine appropriate treatment protocols.
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
